@@ -45,6 +45,15 @@ def main() -> int:
     if text != text.strip() or "\n" in text:
         print("entry must be a single non-blank line", file=sys.stderr)
         return 1
+    # The task needs three things in the line: a concrete scene, a number,
+    # and something a person would say out loud when it happens. Refuse to
+    # ship a line that lost any of them in a later edit.
+    if not any(ch.isdigit() for ch in text):
+        print("entry must contain a number", file=sys.stderr)
+        return 1
+    if "'" not in text:
+        print("entry must contain the spoken line in quotes", file=sys.stderr)
+        return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
